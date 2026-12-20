@@ -1,0 +1,12 @@
+{
+  "ct_classes": [
+    "benign",
+    "malignant",
+    "normal"
+  ],
+  "clinical_levels": [
+    "Low",
+    "Medium",
+    "High"
+  ]
+}

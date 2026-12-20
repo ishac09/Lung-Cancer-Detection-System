@@ -1,0 +1,455 @@
+{
+  "target": {
+    "name": "Level",
+    "labels": {
+      "0": "Low",
+      "1": "Medium",
+      "2": "High"
+    }
+  },
+  "feature_order": [
+    "Age",
+    "Gender",
+    "Air_Pollution",
+    "Alcohol_use",
+    "Dust_Allergy",
+    "OccuPational_Hazards",
+    "Genetic_Risk",
+    "chronic_Lung_Disease",
+    "Balanced_Diet",
+    "Obesity",
+    "Smoking",
+    "Passive_Smoker",
+    "Chest_Pain",
+    "Coughing_of_Blood",
+    "Fatigue",
+    "Weight_Loss",
+    "Shortness_of_Breath",
+    "Wheezing",
+    "Swallowing_Difficulty",
+    "Clubbing_of_Finger_Nails",
+    "Frequent_Cold",
+    "Dry_Cough",
+    "Snoring"
+  ],
+  "features": [
+    {
+      "name": "Age",
+      "label": "Age (years)",
+      "type": "integer",
+      "min": 14,
+      "max": 73,
+      "default": 36
+    },
+    {
+      "name": "Gender",
+      "label": "Gender",
+      "type": "categorical",
+      "categories": [
+        1,
+        2
+      ],
+      "category_labels": {
+        "1": "Male",
+        "2": "Female"
+      },
+      "note": "HF card says 0/1 but data values are as listed; original Kaggle coding 1=Male, 2=Female. Verify before labelling in UI if values differ.",
+      "default": 1
+    },
+    {
+      "name": "Air_Pollution",
+      "label": "Air Pollution",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Alcohol_use",
+      "label": "Alcohol use",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 5,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Dust_Allergy",
+      "label": "Dust Allergy",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 6,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "OccuPational_Hazards",
+      "label": "OccuPational Hazards",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 5,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Genetic_Risk",
+      "label": "Genetic Risk",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 5,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "chronic_Lung_Disease",
+      "label": "chronic Lung Disease",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Balanced_Diet",
+      "label": "Balanced Diet",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Obesity",
+      "label": "Obesity",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Smoking",
+      "label": "Smoking",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Passive_Smoker",
+      "label": "Passive Smoker",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Chest_Pain",
+      "label": "Chest Pain",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 9,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Coughing_of_Blood",
+      "label": "Coughing of Blood",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 9,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Fatigue",
+      "label": "Fatigue",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 9,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Weight_Loss",
+      "label": "Weight Loss",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Shortness_of_Breath",
+      "label": "Shortness of Breath",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 9,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Wheezing",
+      "label": "Wheezing",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Swallowing_Difficulty",
+      "label": "Swallowing Difficulty",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 8,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Clubbing_of_Finger_Nails",
+      "label": "Clubbing of Finger Nails",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 9,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Frequent_Cold",
+      "label": "Frequent Cold",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Dry_Cough",
+      "label": "Dry Cough",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 4,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    },
+    {
+      "name": "Snoring",
+      "label": "Snoring",
+      "type": "ordinal_integer",
+      "min": 1,
+      "max": 7,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 3,
+      "note": "Ordinal severity/exposure score as in source data (higher = more severe/exposed; Balanced_Diet higher = better diet)."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="240" viewBox="0 0 980 240" font-family="sans-serif">
+<rect width="980" height="240" fill="#f7fafc"/>
+<g font-size="15" fill="#1a202c" text-anchor="middle">
+<rect x="20" y="30" width="200" height="70" rx="10" fill="#bee3f8"/><text x="120" y="60">CT scans</text><text x="120" y="82" font-size="12">IQ-OTH/NCCD · 1,097 images</text>
+<rect x="270" y="30" width="200" height="70" rx="10" fill="#c6f6d5"/><text x="370" y="60">MobileNetV2 CNN</text><text x="370" y="82" font-size="12">transfer learning · augmentation</text>
+<rect x="520" y="30" width="200" height="70" rx="10" fill="#fefcbf"/><text x="620" y="60">Benign / Malignant / Normal</text><text x="620" y="82" font-size="12">96.86% test accuracy (n=159)</text>
+<rect x="20" y="140" width="200" height="70" rx="10" fill="#bee3f8"/><text x="120" y="170">Clinical records</text><text x="120" y="192" font-size="12">1,000 rows · 23 features</text>
+<rect x="270" y="140" width="200" height="70" rx="10" fill="#c6f6d5"/><text x="370" y="170">LR · SVM · Random Forest</text><text x="370" y="192" font-size="12">pipelines · CV tuning</text>
+<rect x="520" y="140" width="200" height="70" rx="10" fill="#fefcbf"/><text x="620" y="170">Risk Level Low/Med/High</text><text x="620" y="192" font-size="12">95.2% grouped-CV (LR)</text>
+<rect x="770" y="85" width="190" height="70" rx="10" fill="#fed7d7"/><text x="865" y="115">Streamlit app</text><text x="865" y="137" font-size="12">explore · compare · predict</text>
+</g>
+<g stroke="#4a5568" stroke-width="2" marker-end="url(#a)">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a5568"/></marker></defs>
+<line x1="220" y1="65" x2="265" y2="65"/><line x1="470" y1="65" x2="515" y2="65"/>
+<line x1="220" y1="175" x2="265" y2="175"/><line x1="470" y1="175" x2="515" y2="175"/>
+<line x1="720" y1="65" x2="800" y2="100"/><line x1="720" y1="175" x2="800" y2="140"/>
+</g></svg>

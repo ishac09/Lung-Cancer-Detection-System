@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+data/ct/
+data/clinical/
+*.keras
+*.joblib
+*.h5
+kaggle.json

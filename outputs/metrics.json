@@ -1,0 +1,759 @@
+{
+  "ct_cnn": {
+    "task": "Lung CT classification (benign / malignant / normal)",
+    "classes": [
+      "benign",
+      "malignant",
+      "normal"
+    ],
+    "dataset": {
+      "name": "IQ-OTH/NCCD lung cancer dataset",
+      "source_used": "Author's public GitHub repo archive: https://github.com/hamdalla93/The-IQ-OTHNCCD-lung-cancer-dataset (codeload zip of main branch, downloaded without credentials)",
+      "canonical_source": "Mendeley Data, DOI 10.17632/bhmdr45bh2.4 (alyasriy & AL-Huseiny, 2023); Mendeley metadata API was reachable and lists this GitHub repo as a related link, but the Mendeley file download returned a Cloudflare 403 challenge from this VM, so the author's GitHub copy was used instead",
+      "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International) per Mendeley Data record data_licence",
+      "described_total_images": 1190,
+      "actual_image_files": 1097,
+      "raw_counts_per_class": {
+        "benign": 120,
+        "malignant": 561,
+        "normal": 416
+      },
+      "exact_duplicates_removed_md5": 43,
+      "dedup_counts_per_class": {
+        "benign": 102,
+        "malignant": 547,
+        "normal": 405
+      },
+      "unique_images_used": 1054,
+      "note": "Dataset description says 1190 images / 110 cases; the distributed folders contain 1097 image files (120 benign, 561 malignant, 416 normal). All images verified readable RGB JPEGs, mostly 512x512."
+    },
+    "split": {
+      "method": "stratified image-level split after MD5 dedup, seed 42, 70/15/15",
+      "counts": {
+        "train": {
+          "total": 737,
+          "benign": 71,
+          "malignant": 383,
+          "normal": 283
+        },
+        "val": {
+          "total": 158,
+          "benign": 15,
+          "malignant": 82,
+          "normal": 61
+        },
+        "test": {
+          "total": 159,
+          "benign": 16,
+          "malignant": 82,
+          "normal": 61
+        }
+      }
+    },
+    "config": {
+      "backbone": "MobileNetV2 ImageNet, frozen (include_top=False)",
+      "input_size": [
+        224,
+        224,
+        3
+      ],
+      "preprocessing": "resize 224x224 bilinear, rescale x/127.5-1 (in-model)",
+      "head": "GlobalAveragePooling -> Dense(128, relu, L2 1e-4) -> Dropout(0.4) -> Dense(3, softmax)",
+      "training": "head trained on cached frozen-backbone embeddings",
+      "augmentation": "3 augmented copies per training image (h-flip, rotation +-12deg, centre-crop zoom 0.88-1.0, brightness/contrast +-10%); val/test unaugmented",
+      "optimizer": "Adam lr=5e-4",
+      "loss": "sparse categorical crossentropy",
+      "batch_size_head": 32,
+      "batch_size_embedding_extraction": 16,
+      "max_epochs": 60,
+      "epochs_run": 31,
+      "early_stopping": "monitor val_loss, patience 8, restore best weights",
+      "class_weight_balanced": {
+        "0": 3.460093896713615,
+        "1": 0.6414273281114012,
+        "2": 0.8680800942285041
+      },
+      "seed": 42
+    },
+    "test_metrics": {
+      "n_test": 159,
+      "accuracy": 0.9685534591194969,
+      "precision_per_class": {
+        "benign": 0.875,
+        "malignant": 1.0,
+        "normal": 0.9516129032258065
+      },
+      "recall_per_class": {
+        "benign": 0.875,
+        "malignant": 0.9878048780487805,
+        "normal": 0.9672131147540983
+      },
+      "f1_per_class": {
+        "benign": 0.875,
+        "malignant": 0.9938650306748467,
+        "normal": 0.959349593495935
+      },
+      "macro_precision": 0.9422043010752689,
+      "macro_recall": 0.9433393309342929,
+      "macro_f1": 0.9427382080569272,
+      "weighted_precision": 0.9688577804828566,
+      "weighted_recall": 0.9685534591194969,
+      "weighted_f1": 0.9686619982301224,
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          14,
+          0,
+          2
+        ],
+        [
+          0,
+          81,
+          1
+        ],
+        [
+          2,
+          0,
+          59
+        ]
+      ],
+      "support_per_class": {
+        "benign": 16,
+        "malignant": 82,
+        "normal": 61
+      }
+    },
+    "history": {
+      "accuracy": [
+        0.730664849281311,
+        0.8639755845069885,
+        0.882632315158844,
+        0.9182496666908264,
+        0.9318181872367859,
+        0.9430122375488281,
+        0.9433514475822449,
+        0.9616689085960388,
+        0.9654002785682678,
+        0.9684531688690186,
+        0.9769335389137268,
+        0.9782903790473938,
+        0.9782903790473938,
+        0.9816824793815613,
+        0.9840570092201233,
+        0.9864314794540405,
+        0.9874491095542908,
+        0.9918588995933533,
+        0.9911804795265198,
+        0.9901628494262695,
+        0.9942333698272705,
+        0.993554949760437,
+        0.9952509999275208,
+        0.9928765296936035,
+        0.9966078400611877,
+        0.993554949760437,
+        0.9945725798606873,
+        0.990841269493103,
+        0.9989823698997498,
+        0.9945725798606873,
+        0.9959294199943542
+      ],
+      "loss": [
+        0.7542928457260132,
+        0.43021756410598755,
+        0.36167094111442566,
+        0.2870115339756012,
+        0.25371843576431274,
+        0.21150541305541992,
+        0.20338520407676697,
+        0.17203198373317719,
+        0.15770117938518524,
+        0.1361997425556183,
+        0.1204165369272232,
+        0.10994355380535126,
+        0.10508297383785248,
+        0.0967826396226883,
+        0.09042791277170181,
+        0.08600129932165146,
+        0.07707430422306061,
+        0.06275776028633118,
+        0.06259363889694214,
+        0.0673486739397049,
+        0.0576198473572731,
+        0.055357594043016434,
+        0.05289845913648605,
+        0.05466189607977867,
+        0.04648350924253464,
+        0.05331460386514664,
+        0.05410848557949066,
+        0.06161525472998619,
+        0.04112832993268967,
+        0.04498308151960373,
+        0.04223800078034401
+      ],
+      "val_accuracy": [
+        0.6772152185440063,
+        0.7151898741722107,
+        0.7721518874168396,
+        0.7848101258277893,
+        0.8227847814559937,
+        0.8227847814559937,
+        0.8481012582778931,
+        0.8670886158943176,
+        0.8860759735107422,
+        0.9113923907279968,
+        0.9240506291389465,
+        0.949367105960846,
+        0.949367105960846,
+        0.9430379867553711,
+        0.949367105960846,
+        0.9240506291389465,
+        0.949367105960846,
+        0.9683544039726257,
+        0.9620253443717957,
+        0.9620253443717957,
+        0.9620253443717957,
+        0.9620253443717957,
+        0.9683544039726257,
+        0.949367105960846,
+        0.9556962251663208,
+        0.9620253443717957,
+        0.9683544039726257,
+        0.9620253443717957,
+        0.9556962251663208,
+        0.9430379867553711,
+        0.949367105960846
+      ],
+      "val_loss": [
+        0.5904750227928162,
+        0.5558093786239624,
+        0.46227434277534485,
+        0.41868123412132263,
+        0.34759649634361267,
+        0.3830149173736572,
+        0.3206309974193573,
+        0.25809213519096375,
+        0.24329306185245514,
+        0.22076286375522614,
+        0.22200970351696014,
+        0.16838471591472626,
+        0.1768249124288559,
+        0.17593838274478912,
+        0.15178684890270233,
+        0.17248409986495972,
+        0.14277119934558868,
+        0.12620773911476135,
+        0.11998724937438965,
+        0.13139472901821136,
+        0.13125887513160706,
+        0.13595110177993774,
+        0.10365190356969833,
+        0.12443974614143372,
+        0.16251590847969055,
+        0.15246742963790894,
+        0.1356402337551117,
+        0.13715165853500366,
+        0.13296274840831757,
+        0.158771812915802,
+        0.15383389592170715
+      ]
+    },
+    "model_file": "cnn_model.keras",
+    "model_size_bytes": 10278882,
+    "limitations": [
+      "Image-level (not patient-level) split: slices from the same patient may appear in train/val/test, so test metrics are likely optimistic relative to unseen patients. Patient IDs are not provided.",
+      "Small, single-region dataset (110 cases, Iraq, fall 2019); benign class is small after dedup.",
+      "Research/demo model only - not a medical device, not for diagnosis."
+    ]
+  },
+  "clinical_ml": {
+    "dataset": {
+      "source": "Hugging Face ungated mirror: edcelbogs/lung-cancer-classification",
+      "url": "https://huggingface.co/datasets/edcelbogs/lung-cancer-classification",
+      "file_used": "data/train-00000-of-00001.parquet",
+      "parquet_sha256": "0f90e605a1681f4a707227e08597b1290d2336d74037601e94906bc14a33da5f",
+      "note_on_splits": "HF train and test parquet files are byte-identical (same LFS oid 0f90e605...); only one copy (1,000 rows) was used and re-split locally. Using both would leak.",
+      "provenance": "Mirror of the widely circulated Kaggle 'Cancer Patient Data Sets' (1,000 records, Patient Id dropped, spaces->underscores in column names). Original collection method/author not documented on HF card.",
+      "license": "No license stated on HF dataset card (no license tag/front-matter). Treat as license-unclear: do NOT redistribute raw data; ship only summary stats, charts and trained models, and credit source. Educational/research use stated on card.",
+      "shape": {
+        "rows": 1000,
+        "features": 23,
+        "target": "Level"
+      },
+      "feature_list": [
+        "Age",
+        "Gender",
+        "Air_Pollution",
+        "Alcohol_use",
+        "Dust_Allergy",
+        "OccuPational_Hazards",
+        "Genetic_Risk",
+        "chronic_Lung_Disease",
+        "Balanced_Diet",
+        "Obesity",
+        "Smoking",
+        "Passive_Smoker",
+        "Chest_Pain",
+        "Coughing_of_Blood",
+        "Fatigue",
+        "Weight_Loss",
+        "Shortness_of_Breath",
+        "Wheezing",
+        "Swallowing_Difficulty",
+        "Clubbing_of_Finger_Nails",
+        "Frequent_Cold",
+        "Dry_Cough",
+        "Snoring"
+      ],
+      "target_distribution": {
+        "Low": 303,
+        "Medium": 332,
+        "High": 365
+      },
+      "missing_values_total": 0,
+      "duplicate_full_rows": 848,
+      "duplicate_feature_rows": 848,
+      "unique_rows": 152
+    },
+    "split": {
+      "method": "stratified train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "train_rows": 800,
+      "test_rows": 200,
+      "train_distribution": {
+        "Low": 242,
+        "Medium": 266,
+        "High": 292
+      },
+      "test_distribution": {
+        "Low": 61,
+        "Medium": 66,
+        "High": 73
+      }
+    },
+    "preprocessing": "sklearn Pipeline: Gender one-hot (handle_unknown=ignore), other 22 numeric/ordinal features StandardScaler. Fitted inside CV folds / on train only \u2014 no leakage.",
+    "tuning": "5-fold StratifiedKFold (shuffle, seed 42) on train only, scoring=f1_macro. LR & SVM GridSearchCV; RF RandomizedSearchCV (40 iters).",
+    "models": {
+      "logistic_regression": {
+        "best_params": {
+          "C": "1",
+          "class_weight": "None"
+        },
+        "cv_best_f1_macro": 1.0,
+        "cv_folds_f1_macro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "test": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "precision_weighted": 1.0,
+          "recall_weighted": 1.0,
+          "f1_weighted": 1.0,
+          "per_class": {
+            "Low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 61.0
+            },
+            "Medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 66.0
+            },
+            "High": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 73.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "confusion_matrix": [
+            [
+              61,
+              0,
+              0
+            ],
+            [
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              73
+            ]
+          ]
+        },
+        "model_file": "logistic_regression.joblib"
+      },
+      "svm": {
+        "best_params": {
+          "C": "0.1",
+          "class_weight": "balanced",
+          "gamma": "0.1"
+        },
+        "cv_best_f1_macro": 1.0,
+        "cv_folds_f1_macro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "test": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "precision_weighted": 1.0,
+          "recall_weighted": 1.0,
+          "f1_weighted": 1.0,
+          "per_class": {
+            "Low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 61.0
+            },
+            "Medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 66.0
+            },
+            "High": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 73.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "confusion_matrix": [
+            [
+              61,
+              0,
+              0
+            ],
+            [
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              73
+            ]
+          ]
+        },
+        "model_file": "svm.joblib"
+      },
+      "random_forest": {
+        "best_params": {
+          "min_samples_split": "2",
+          "min_samples_leaf": "4",
+          "max_features": "None",
+          "max_depth": "None",
+          "class_weight": "balanced"
+        },
+        "cv_best_f1_macro": 1.0,
+        "cv_folds_f1_macro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "test": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "precision_weighted": 1.0,
+          "recall_weighted": 1.0,
+          "f1_weighted": 1.0,
+          "per_class": {
+            "Low": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 61.0
+            },
+            "Medium": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 66.0
+            },
+            "High": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 73.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "confusion_matrix": [
+            [
+              61,
+              0,
+              0
+            ],
+            [
+              0,
+              66,
+              0
+            ],
+            [
+              0,
+              0,
+              73
+            ]
+          ]
+        },
+        "model_file": "random_forest.joblib"
+      }
+    },
+    "ablation_cv_train_only_random_forest": {
+      "all_23": {
+        "features": [
+          "Age",
+          "Gender",
+          "Air_Pollution",
+          "Alcohol_use",
+          "Dust_Allergy",
+          "OccuPational_Hazards",
+          "Genetic_Risk",
+          "chronic_Lung_Disease",
+          "Balanced_Diet",
+          "Obesity",
+          "Smoking",
+          "Passive_Smoker",
+          "Chest_Pain",
+          "Coughing_of_Blood",
+          "Fatigue",
+          "Weight_Loss",
+          "Shortness_of_Breath",
+          "Wheezing",
+          "Swallowing_Difficulty",
+          "Clubbing_of_Finger_Nails",
+          "Frequent_Cold",
+          "Dry_Cough",
+          "Snoring"
+        ],
+        "cv_f1_macro_mean": 1.0,
+        "cv_f1_macro_std": 0.0
+      },
+      "risk_lifestyle_only": {
+        "features": [
+          "Age",
+          "Gender",
+          "Air_Pollution",
+          "Alcohol_use",
+          "Dust_Allergy",
+          "OccuPational_Hazards",
+          "Genetic_Risk",
+          "chronic_Lung_Disease",
+          "Balanced_Diet",
+          "Obesity",
+          "Smoking",
+          "Passive_Smoker"
+        ],
+        "cv_f1_macro_mean": 1.0,
+        "cv_f1_macro_std": 0.0
+      },
+      "symptoms_only": {
+        "features": [
+          "Chest_Pain",
+          "Coughing_of_Blood",
+          "Fatigue",
+          "Weight_Loss",
+          "Shortness_of_Breath",
+          "Wheezing",
+          "Swallowing_Difficulty",
+          "Clubbing_of_Finger_Nails",
+          "Frequent_Cold",
+          "Dry_Cough",
+          "Snoring"
+        ],
+        "cv_f1_macro_mean": 1.0,
+        "cv_f1_macro_std": 0.0
+      }
+    },
+    "honest_deduplicated_evaluation": {
+      "unique_rows": 152,
+      "unique_by_level": {
+        "Low": 47,
+        "Medium": 52,
+        "High": 53
+      },
+      "test_rows_with_exact_twin_in_train_specified_split": 184,
+      "test_rows_total_specified_split": 200,
+      "deduplicated_split": {
+        "train_rows": 121,
+        "test_rows": 31,
+        "test_distribution": {
+          "Low": 9,
+          "Medium": 11,
+          "High": 11
+        },
+        "note": "Same best hyperparameters (tuned on specified split), refit on deduplicated train only. Small test n - treat as indicative."
+      },
+      "models": {
+        "logistic_regression": {
+          "deduplicated_test": {
+            "accuracy": 1.0,
+            "precision_macro": 1.0,
+            "recall_macro": 1.0,
+            "f1_macro": 1.0,
+            "confusion_matrix": [
+              [
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                11
+              ]
+            ]
+          },
+          "stratified_group_kfold_by_pattern_full_data": {
+            "f1_macro_mean": 0.949594504430374,
+            "f1_macro_std": 0.03289281211807067,
+            "f1_macro_folds": [
+              0.9470365699873896,
+              0.9478657543173673,
+              0.9565014758427838,
+              1.0,
+              0.8965687220043294
+            ],
+            "accuracy_mean": 0.952,
+            "accuracy_std": 0.030099833886584815
+          }
+        },
+        "svm": {
+          "deduplicated_test": {
+            "accuracy": 0.9354838709677419,
+            "precision_macro": 0.9487179487179488,
+            "recall_macro": 0.9259259259259259,
+            "f1_macro": 0.9305555555555555,
+            "confusion_matrix": [
+              [
+                7,
+                2,
+                0
+              ],
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                11
+              ]
+            ]
+          },
+          "stratified_group_kfold_by_pattern_full_data": {
+            "f1_macro_mean": 0.9321518807471396,
+            "f1_macro_std": 0.04039608880365692,
+            "f1_macro_folds": [
+              0.898094872778417,
+              1.0,
+              0.9092970521541951,
+              0.9567987567987567,
+              0.8965687220043294
+            ],
+            "accuracy_mean": 0.933,
+            "accuracy_std": 0.039064049969249205
+          }
+        },
+        "random_forest": {
+          "deduplicated_test": {
+            "accuracy": 1.0,
+            "precision_macro": 1.0,
+            "recall_macro": 1.0,
+            "f1_macro": 1.0,
+            "confusion_matrix": [
+              [
+                9,
+                0,
+                0
+              ],
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                11
+              ]
+            ]
+          },
+          "stratified_group_kfold_by_pattern_full_data": {
+            "f1_macro_mean": 0.9417689572956469,
+            "f1_macro_std": 0.07163967039403048,
+            "f1_macro_folds": [
+              1.0,
+              1.0,
+              0.8052821128451381,
+              0.9567987567987567,
+              0.9467639168343394
+            ],
+            "accuracy_mean": 0.942,
+            "accuracy_std": 0.0717356257378438
+          }
+        }
+      }
+    },
+    "leakage_notes": [
+      "No single feature is a near-perfect proxy for Level (max |r| with ordinal Level in eda_summary.json); check correlation_with_level_ordinal.",
+      "Symptom features (coughing blood, chest pain, weight loss, breathlessness...) are consequences/manifestations, so the model classifies current severity level rather than predicting future risk from lifestyle alone \u2014 see ablation: symptoms-only vs risk/lifestyle-only CV.",
+      "CRITICAL duplicate leakage: only 152 unique rows among 1,000 (848 duplicates); 184/200 specified-split test rows have an exact feature twin in train, so 100% test/CV scores are inflated and must not be presented as generalization. See honest_deduplicated_evaluation (deduplicated split + StratifiedGroupKFold by pattern).",
+      "Dataset appears synthetic/ordinal-scored (e.g. Balanced_Diet positively correlates with Level, r=0.71 - clinically counterintuitive); no external/clinical validation. Not for medical use.",
+      "HF train/test files identical \u2014 avoided double-counting/leakage by using one copy."
+    ]
+  },
+  "headline": {
+    "ct_test_accuracy": 0.9685534591194969,
+    "ct_test_images": 159,
+    "clinical_grouped_cv_accuracy": {
+      "logistic_regression": 0.952,
+      "svm": 0.933,
+      "random_forest": 0.942
+    },
+    "clinical_note": "Grouped CV by exact duplicate pattern; naive 80/20 split gives 100% for all models due to duplicate leakage (184/200 test rows duplicated in train) and is NOT the headline."
+  }
+}
